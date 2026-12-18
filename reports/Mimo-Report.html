@@ -1,0 +1,71 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>Mimo 口袋音乐伙伴 | 项目报告</title>
+<style>
+@page{size:A4;margin:0}*{box-sizing:border-box}
+body{margin:0;background:#eae9f4;color:#292344;font:15px/1.75 "Noto Sans CJK SC","Microsoft YaHei",sans-serif}
+section{background:white;width:210mm;height:297mm;margin:0 auto 24px;padding:14mm 16mm;position:relative;break-after:page}section:last-of-type{break-after:auto}
+header,footer{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:#6c6390}
+header{border-bottom:1px solid #e1dbf8;padding-bottom:12px}header b{font:900 24px Arial;letter-spacing:-1px;color:#7050d6}
+footer{position:absolute;bottom:12mm;left:16mm;right:16mm}
+h1{font-size:34px;letter-spacing:-1.2px;line-height:1.35;margin:30px 0 13px}
+h2{font-size:20px;margin:20px 0 6px}p{margin:5px 0 12px}
+.lead{color:#5b5570;font-size:17px;margin:0 0 23px}img{display:block;width:100%;border-radius:14px}
+.row{display:flex;align-items:center;gap:26px}.row img{width:227px;border:1px solid #ebe7fb}
+aside{background:#f1edff;color:#49388a;padding:16px 20px;border-radius:15px;margin:22px 0}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:14px;margin-top:14px}
+td,th{padding:12px 13px;vertical-align:top;border-bottom:1px solid #e6e2f4}
+th{background:#f4f1ff;color:#59449b}td:first-child{white-space:nowrap;font-weight:650}
+a{color:#6749bf}#qr{background:white;flex:none;width:110px;height:110px}#qr svg{width:100%;height:100%}
+@media print{section{margin:0}body{background:white}}
+</style>
+<section><header><b>Mimo</b>产品与技术报告　 /　网页版 1.0</header>
+<h1>用一首歌的时间，完成一件小事</h1>
+<p class="lead">Mimo 把音乐、心情记录和习惯提醒放在同一台随身播放器的界面里。用户可以边听歌边完成打卡，看到像素猫糯米随进度成长。</p>
+<img src="images/desktop.png" alt="电脑端主页">
+<h2>第一次演示，从喝水打卡开始</h2>
+<p>点击播放，切换到「功能」再回首页，音乐会继续。选择「喝一杯水」，完成后点击确认。演示档案初始经验为 90/100，这次打卡获得 10 点经验，糯米升至 2 级并戴上皇冠。再次打开同一任务，可以检查系统是否拦截重复领奖。</p>
+<aside class="row"><div id="qr"></div><div><b>扫码体验，或点击下方链接</b><p><a href="https://mimo-pocket-music.cjx3619799731.chatgpt.site/">打开 Mimo 在线演示</a>　 · 　<a href="https://github.com/xiaojinpeng060813/waibaoxiangmu12.18">查看 GitHub 仓库</a></p>手机和电脑分别保存进度。无需登录，音频由用户点击启动。</div></aside>
+<footer>Mimo　 /　产品概览<span>01　 /　04</span></footer></section>
+<section><header><b>Mimo</b>交互设计　 /　演示路线</header>
+<h1>三个入口，串起一次陪伴体验</h1>
+<p class="lead">电脑端把任务放在宠物旁边。手机端优先露出宠物、心情和播放键，向下滚动即可查看任务。两端共用同一套底部导航。</p>
+<div class="row"><img src="images/390.png" alt="手机端主页"><div>
+<h2>首页　听歌和记录心情</h2><p>点头像编辑生日、人格类型和陪伴风格。系统根据本地规则调整耳机配色与问候语。点击糯米触发动作，选择「难过」后可以请求拥抱、做呼吸练习或听自然声。</p>
+<h2>功能　选择当下要做的事</h2><p>音乐库支持导入本地音频、搜索、收藏与歌单。想短暂休息时，可以打开答案之书，抽取并收藏一句寄语。选择十秒快速演示，可以现场展示呼吸动画和计时奖励。</p>
+<h2>我的　查看成长与管理设置</h2><p>等级记录长期成长，能量余额用于兑换装扮。进入「我的成就」领奖，再去奖励中心换耳机。点击右上角菜单，向左展开设置抽屉，管理提醒、语言、声音与备份。</p>
+</div></div>
+<aside><b>演示前的准备</b><br>想重复展示升级，可在「我的 → 菜单 → 项目演示路线」重置演示进度。该操作会替换当前浏览器的个人进度和设置。若保留了真实记录，请提前导出备份。</aside>
+<footer>Mimo　 /　交互设计<span>02　 /　04</span></footer></section>
+<section><header><b>Mimo</b>技术实现　 /　数据边界</header>
+<h1>一份源码，两种运行方式</h1>
+<p class="lead">对外体验使用静态网页。需要演示两台设备如何确认同一笔模拟订单时，在可信局域网启动随附的 Python 服务。</p>
+<table><tr><th>能力</th><th>静态分享版</th><th>本地服务版</th></tr>
+<tr><td>入口</td><td>在线网址或 docs/index.html</td><td>运行 src/server.py</td></tr>
+<tr><td>个人数据</td><td>浏览器存储设置、进度与记录</td><td>同样保存在原浏览器</td></tr>
+<tr><td>导入音乐</td><td>本机 IndexedDB</td><td>本机 IndexedDB</td></tr>
+<tr><td>会员模拟</td><td>当前浏览器切换权益</td><td>SQLite 保存设备与订单状态</td></tr>
+<tr><td>二维码</td><td>分享当前网页</td><td>打开局域网页面或确认模拟订单</td></tr>
+</table>
+<h2>一次任务如何触发多个变化</h2>
+<p>用户确认任务后，系统按本地日期和任务编号检查是否已经发奖。首次完成时写入进度，计算经验与能量，随后检查升级并刷新界面。会员演示把经验乘以 1.5 后向下取整，能量仍按原值结算。</p>
+<h2>音乐为何能跨页续播</h2>
+<p>页面共用一个音频实例。底部导航只替换可见界面，迷你播放器与完整播放器都能控制同一首歌。若浏览器限制自动播放，需要用户再次点击播放。导入格式受浏览器解码能力限制。</p>
+<h2>模拟订单如何绑定设备</h2>
+<p>原浏览器注册随机设备标识，申请十分钟有效的订单。另一台设备确认后，原浏览器同步会员到期时间。重复提交同一笔有效订单不会重复延长权益。</p>
+<aside>演示不收取真实款项。生日与人格只用于趣味匹配，情绪内容为日常陪伴。浏览器清除站点数据后可能丢失进度。备份文件不包含音频、设备身份或会员授权。</aside>
+<footer>Mimo　 /　技术实现<span>03　 /　04</span></footer></section>
+<section><header><b>Mimo</b>验证范围　 /　硬件对接</header>
+<h1>已验证网页流程，下一步验证真机</h1>
+<p class="lead">目前可以评审主要交互、奖励规则与模拟会员流程。实际设备的功耗、性能和音频稳定性，需要拿到主板与开发资料后测量。</p>
+<table><tr><th>检查项</th><th>本次复测结果</th></tr>
+<tr><td>界面布局</td><td>Chromium 检查十组视口下的三个一级页面，未发现页面横向溢出。</td></tr>
+<tr><td>手机与电脑交互</td><td>390 × 844、1366 × 768 两组视口均完成播放、跨页续听、抽取答案、打开分享二维码和暂停。</td></tr>
+<tr><td>进度保存</td><td>打卡后等级与能量符合预期；刷新后保留进度，同一任务未出现再次领奖按钮。</td></tr>
+<tr><td>本地服务</td><td>首页与配对页可读取，订单归属检查、激活、重复确认与到期模拟均通过。</td></tr>
+</table>
+<h2>优先向方案商确认三件事</h2>
+<p><b>1　主板能否二次开发？</b>　索取芯片型号、SDK、现有播放器示例工程、编译烧录工具，以及可修改的界面与业务接口清单。</p>
+<p><b>2　播放与动画能否同时运行？</b>　取得屏幕分辨率、刷新率、RAM、Flash、音频解码和蓝牙输出资料。用实际曲库连续播放，观察切页和动画时的卡顿、丢帧及音频中断。</p>
+<p><b>3　熄屏后能否准时提醒？</b>　核对实时时钟、休眠唤醒、电池管理和断电保存能力。真实固件需要分别验证关机跨日、校时、低电量和异常断电。</p>
+<aside><b>评审建议</b><br>首轮样机先完成播放一首歌、熄屏唤醒、完成任务和重启恢复四项验证，再评估高级动画、联网授权与固件更新的开发投入。</aside>
+<footer>Mimo　 /　验证范围<span>04　 /　04</span></footer></section>
+<script src="../src/qr.js"></script><script>const q=qrcode(0,"M");q.addData("https://mimo-pocket-music.cjx3619799731.chatgpt.site/");q.make();document.querySelector("#qr").innerHTML=q.createSvgTag(4,4)</script></html>
